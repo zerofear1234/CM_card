@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Thiệp Mời Giáng Sinh Điện Tử</title>
+  <!-- Google Fonts: Calligraphic Script, Editorial Serif & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #6e141a;
+      --burgundy-dark: #4a0b10;
+      --burgundy-mid: #851b22;
+      --forest: #1f3a2e;
+      --forest-dark: #13261e;
+      --forest-mid: #2b4d3e;
+      --gold: #c8a049;
+      --gold-dark: #967022;
+      --gold-light: #e7c97b;
+      --cream: #f7f3ea;
+      --cream-card: #fcfaf4;
+      --charcoal: #2b2927;
+      --muted: #5c5753;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #e6e0d4;
+      color: var(--charcoal);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Main Stationery Cardstock Container */
+    .stationery-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      min-height: 100vh;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(rgba(43, 41, 39, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(110, 20, 26, 0.025) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(242, 236, 223, 0.5) 100%);
+      background-size: 22px 22px, 31px 31px, 100% 100%;
+      background-position: 0 0, 11px 11px, 0 0;
+      box-shadow: 0 14px 42px rgba(28, 22, 18, 0.16);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* Fine Double Border Frame Around Stationery */
+    .stationery-viewport::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 450px;
+      pointer-events: none;
+      border-left: 1px solid rgba(200, 160, 73, 0.25);
+      border-right: 1px solid rgba(200, 160, 73, 0.25);
+      z-index: 30;
+    }
+
+    /* Scattered Hand-Drawn Pine Trees Layer */
+    .pine-bg-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .pine-sketch {
+      position: absolute;
+      opacity: 0.52;
+    }
+
+    /* Typography Helpers */
+    .font-script {
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-weight: 400;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-sans {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Screen Management */
+    .screen {
+      position: relative;
+      z-index: 2;
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .screen.fade-in {
+      animation: pageReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       SCREEN 1: CLOSED BURGUNDY ENVELOPE COVER
+       ========================================================= */
+    #screen-cover {
+      justify-content: center;
+      padding: 36px 20px 44px;
+    }
+
+    .cover-greeting {
+      font-size: clamp(46px, 11.5vw, 58px);
+      color: var(--charcoal);
+      text-align: center;
+      line-height: 1.12;
+      margin-bottom: 24px;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+      user-select: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      max-width: 356px;
+      aspect-ratio: 1.45 / 1;
+      margin: 4px auto 28px;
+      cursor: pointer;
+      touch-action: manipulation;
+      perspective: 1200px;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-stage:hover {
+      transform: translateY(-3px);
+    }
+
+    .envelope-stage:active {
+      transform: scale(0.985);
+    }
+
+    .envelope-hit-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #7c1820 0%, #590e13 100%);
+      border-radius: 6px;
+      box-shadow:
+        0 20px 36px rgba(46, 10, 12, 0.3),
+        0 4px 12px rgba(0, 0, 0, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Tartan Plaid Liner & Inner Mini Card */
+    .envelope-liner {
+      position: absolute;
+      inset: 4px;
+      background-color: #1c362a;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(118, 22, 28, 0.74) 0 13px, transparent 13px 26px),
+        repeating-linear-gradient(0deg, rgba(118, 22, 28, 0.74) 0 13px, transparent 13px 26px),
+        repeating-linear-gradient(90deg, rgba(200, 160, 73, 0.42) 0 2px, transparent 2px 13px);
+      border-radius: 4px;
+      z-index: 1;
+    }
+
+    .mini-inner-card {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 64%;
+      height: 68%;
+      background: var(--cream-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mini-inner-card span {
+      font-size: 25px;
+      color: var(--burgundy);
+    }
+
+    /* Folded Triangular Envelope Flaps */
+    .env-flap-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #6d1218 0%, #560c11 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 2;
+    }
+
+    .env-flap-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #691117 0%, #520b10 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 2;
+    }
+
+    .env-flap-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #861b23 0%, #610f15 100%);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      z-index: 3;
+      filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.25));
+    }
+
+    .env-flap-top {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #7a171f 0%, #631016 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      transform-origin: top center;
+      z-index: 4;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.32));
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.25s;
+    }
+
+    /* Forest Green Satin Ribbons & Corner Bows */
+    .ribbon-band-tl {
+      position: absolute;
+      top: 24px;
+      left: -34px;
+      width: 148px;
+      height: 15px;
+      background: linear-gradient(180deg, #2b4e3e 0%, #193126 100%);
+      border-top: 1px solid rgba(200, 160, 73, 0.45);
+      border-bottom: 1px solid rgba(200, 160, 73, 0.45);
+      transform: rotate(-36deg);
+      z-index: 5;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+      transition: opacity 0.3s ease;
+    }
+
+    .ribbon-band-br {
+      position: absolute;
+      bottom: 24px;
+      right: -34px;
+      width: 148px;
+      height: 15px;
+      background: linear-gradient(180deg, #2b4e3e 0%, #193126 100%);
+      border-top: 1px solid rgba(200, 160, 73, 0.45);
+      border-bottom: 1px solid rgba(200, 160, 73, 0.45);
+      transform: rotate(-36deg);
+      z-index: 5;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+      transition: opacity 0.3s ease;
+    }
+
+    .ribbon-bow-corner {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+      transition: opacity 0.3s ease;
+    }
+
+    .ribbon-bow-tl {
+      top: 6px;
+      left: 8px;
+    }
+
+    .ribbon-bow-br {
+      bottom: 6px;
+      right: 8px;
+    }
+
+    /* 3D Envelope Opening State */
+    .envelope-stage.is-opening .env-flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-stage.is-opening .wax-seal-emblem {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    .envelope-stage.is-opening .ribbon-band-tl,
+    .envelope-stage.is-opening .ribbon-band-br,
+    .envelope-stage.is-opening .ribbon-bow-corner {
+      opacity: 0.25;
+    }
+
+    .envelope-stage.is-opening .mini-inner-card {
+      transform: translateX(-50%) translateY(-28px) rotate(0deg);
+    }
+
+    /* Gold Embossed Wax Seal */
+    .wax-seal-emblem {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.42));
+      transition: transform 0.25s ease, opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .envelope-stage:hover .wax-seal-emblem {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .tap-hint {
+      position: relative;
+      z-index: 10;
+      display: inline-block;
+      background: none;
+      border: none;
+      padding: 8px 24px;
+      font-size: clamp(34px, 8.5vw, 42px);
+      color: var(--charcoal);
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      animation: softBreath 2.3s infinite ease-in-out;
+      user-select: none;
+    }
+
+    @keyframes softBreath {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* =========================================================
+       SCREEN 2: MAIN INVITATION CARD
+       ========================================================= */
+    #screen-invitation {
+      padding: 16px 16px 38px;
+    }
+
+    /* Open Envelope Top Flap with Tartan Liner & Peeking Card */
+    .open-envelope-header {
+      position: relative;
+      width: 100%;
+      max-width: 374px;
+      height: 146px;
+      margin-bottom: -40px;
+      z-index: 2;
+    }
+
+    .open-env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 118px;
+      background: linear-gradient(180deg, #651117 0%, #801921 100%);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      border-radius: 6px 6px 0 0;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.16));
+    }
+
+    .open-env-liner {
+      position: absolute;
+      top: 11px;
+      left: 14px;
+      right: 14px;
+      height: 107px;
+      background-color: #1c362a;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(118, 22, 28, 0.74) 0 13px, transparent 13px 26px),
+        repeating-linear-gradient(0deg, rgba(118, 22, 28, 0.74) 0 13px, transparent 13px 26px),
+        repeating-linear-gradient(90deg, rgba(200, 160, 73, 0.42) 0 2px, transparent 2px 13px);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+
+    .peek-merry-card {
+      position: absolute;
+      top: 30px;
+      right: 28px;
+      width: 134px;
+      height: 82px;
+      background: var(--cream-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 4px;
+      transform: rotate(8deg);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      z-index: 3;
+    }
+
+    .peek-merry-card span {
+      font-size: 22px;
+      line-height: 1.05;
+      color: var(--burgundy);
+      text-align: center;
+    }
+
+    /* Classic Forest Green & Cream Striped Border Card */
+    .invitation-card-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 378px;
+      z-index: 4;
+      padding: 13px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1f3a2e 0px,
+        #1f3a2e 10px,
+        #f7f3ea 10px,
+        #f7f3ea 20px
+      );
+      box-shadow:
+        0 16px 36px rgba(24, 34, 28, 0.22),
+        0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .invitation-inner-paper {
+      position: relative;
+      background: var(--cream-card);
+      border-radius: 4px;
+      border: 1.5px solid rgba(200, 160, 73, 0.72);
+      box-shadow: inset 0 0 0 3px var(--cream-card), inset 0 0 0 4px rgba(31, 58, 46, 0.2);
+      padding: 16px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Hanging Ornament Bauble Trigger ("TAP HERE FOR Details") */
+    .ornament-trigger-btn {
+      position: absolute;
+      top: -20px;
+      right: -12px;
+      z-index: 15;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: baubleSway 3.5s ease-in-out infinite;
+    }
+
+    .ornament-trigger-btn:hover {
+      animation-play-state: paused;
+      transform: scale(1.06);
+    }
+
+    @keyframes baubleSway {
+      0%, 100% { transform: rotate(-2.8deg); }
+      50% { transform: rotate(2.8deg); }
+    }
+
+    .ornament-cap {
+      width: 18px;
+      height: 9px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      border-radius: 3px 3px 0 0;
+      margin-bottom: -2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+    }
+
+    .ornament-bauble {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, #9b222a 0%, #6e141a 62%, #47090d 100%);
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 8px 18px rgba(71, 9, 13, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      color: var(--cream);
+    }
+
+    .ornament-small-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 6.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .ornament-main-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: 25px;
+      color: #ffffff;
+      line-height: 1.05;
+      margin-top: 1px;
+    }
+
+    /* Lush Botanical Pine & Berry Wreath */
+    .wreath-container {
+      position: relative;
+      width: 100%;
+      max-width: 322px;
+      margin: 2px auto 10px;
+      padding: 66px 28px 38px; /* Generous top padding so text sits cleanly below the red bow */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wreath-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wreath-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .inv-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .inv-script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(38px, 9.5vw, 46px);
+      color: var(--burgundy);
+      line-height: 1.04;
+      margin-bottom: 6px;
+    }
+
+    .inv-subcopy {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 212px;
+      margin-bottom: 8px;
+    }
+
+    .inv-hosted-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 2px;
+    }
+
+    .inv-host-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    /* Date & Time Grid */
+    .datetime-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 6px 0 14px;
+      width: 100%;
+    }
+
+    .dt-side {
+      flex: 1;
+      border-top: 1px solid rgba(31, 58, 46, 0.35);
+      border-bottom: 1px solid rgba(31, 58, 46, 0.35);
+      padding: 5px 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .dt-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 68px;
+    }
+
+    .dt-month {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    .dt-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--charcoal);
+    }
+
+    /* Venue Address & Google Maps Link (Clean Pill without Map Pin Icon) */
+    .venue-address {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      max-width: 268px;
+    }
+
+    .maps-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--forest);
+      color: var(--cream);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(31, 58, 46, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .maps-pill-btn:hover {
+      background: var(--forest-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Santa's Sleigh & Reindeer Silhouette */
+    .sleigh-divider {
+      width: 100%;
+      max-width: 340px;
+      margin: 16px auto 8px;
+    }
+
+    /* Countdown Timer */
+    .countdown-box {
+      width: 100%;
+      max-width: 356px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cd-unit {
+      background: var(--cream-card);
+      border: 1px solid rgba(200, 160, 73, 0.6);
+      border-radius: 8px;
+      padding: 7px 10px;
+      min-width: 62px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .cd-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.05;
+    }
+
+    .cd-text {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cd-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    /* =========================================================
+       SCREEN 3: DETAILS SHEET (WITH TARTAN HEADER & ENGRAVED ART)
+       ========================================================= */
+    #screen-details {
+      padding: 0;
+      justify-content: space-between;
+    }
+
+    /* Top Tartan Plaid Header Arch like the Video */
+    .details-tartan-banner {
+      position: relative;
+      width: 100%;
+      height: 76px;
+      background-color: #1c362a;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(118, 22, 28, 0.74) 0 16px, transparent 16px 32px),
+        repeating-linear-gradient(0deg, rgba(118, 22, 28, 0.74) 0 16px, transparent 16px 32px),
+        repeating-linear-gradient(90deg, rgba(200, 160, 73, 0.42) 0 2px, transparent 2px 16px),
+        repeating-linear-gradient(0deg, rgba(200, 160, 73, 0.42) 0 2px, transparent 2px 16px);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 0 0 50% 50% / 0 0 22px 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .go-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .go-back-btn:hover {
+      background: var(--burgundy-dark);
+      transform: translateX(-2px);
+    }
+
+    .details-top-wrap {
+      width: 100%;
+      padding: 6px 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .details-header-garland {
+      width: 100%;
+      max-width: 360px;
+      margin-bottom: -10px;
+    }
+
+    .details-main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(48px, 12vw, 60px);
+      color: var(--burgundy);
+      text-align: center;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    /* Editorial Alternating Detail Rows */
+    .details-section {
+      width: 100%;
+      max-width: 382px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed rgba(200, 160, 73, 0.45);
+    }
+
+    .details-section.reverse {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .details-text-col {
+      flex: 1;
+    }
+
+    /* Uniform Script Title Size Across All 4 Detail Blocks */
+    .detail-block-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--forest);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .detail-block-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--charcoal);
+    }
+
+    .details-illus-col {
+      width: 92px;
+      height: 86px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Dress Code Section */
+    .dresscode-card {
+      width: 100%;
+      max-width: 382px;
+      text-align: center;
+      padding: 12px 10px 14px;
+      margin-bottom: 8px;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .dress-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      border: 1.5px solid rgba(43, 41, 39, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .dress-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    /* Lush Pine Garland Divider */
+    .mid-garland-divider {
+      width: 100%;
+      max-width: 368px;
+      margin: 2px auto 14px;
+    }
+
+    /* 4 Engraved Fine-Line Icons Row */
+    .highlights-grid {
+      width: 100%;
+      max-width: 382px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .highlight-icon-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(31, 58, 46, 0.3);
+      background: var(--cream-card);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--forest);
+    }
+
+    .highlight-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--charcoal);
+    }
+
+    /* Bottom Forest Green Wave Footer */
+    .details-footer-wave {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #1f3a2e 0%, #152920 100%);
+      color: var(--cream);
+      text-align: center;
+      padding: 34px 20px 34px;
+      margin-top: 6px;
+      border-radius: 46% 46% 0 0 / 28px 28px 0 0;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: var(--gold-light);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .footer-contact-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       DISCREET OWNER CUSTOMIZATION DRAWER (HIDDEN FROM GUESTS)
+       ========================================================= */
+    .edit-trigger-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(248, 245, 238, 0.94);
+      backdrop-filter: blur(6px);
+      color: var(--charcoal);
+      border: 1px solid rgba(110, 20, 26, 0.3);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .edit-trigger-btn.visible {
+      display: inline-flex;
+    }
+
+    .editor-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 24, 22, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .editor-drawer-backdrop.open {
+      display: flex;
+    }
+
+    .editor-drawer-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86vh;
+      background: #ffffff;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 18px 24px;
+      overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eceae4;
+    }
+
+    .drawer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .drawer-tab-btn {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid #dcd8ce;
+      background: #f8f6f1;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--charcoal);
+      cursor: pointer;
+    }
+
+    .drawer-tab-btn.active {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
+    }
+
+    .drawer-tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-tab-panel.active {
+      display: flex;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4b4846;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      border: 1px solid #d5d0c5;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      color: #1f1e1d;
+      background: #fcfbf9;
+    }
+
+    .field-group textarea {
+      min-height: 58px;
+      resize: vertical;
+    }
+
+    .swatch-inputs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-inputs-row input[type="color"] {
+      height: 36px;
+      padding: 2px;
+      cursor: pointer;
+    }
+
+    .inline-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f7f4ed;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .inline-editable-active [data-editable] {
+      outline: 1.5px dashed var(--gold-dark);
+      outline-offset: 3px;
+      border-radius: 4px;
+      cursor: text;
+    }
+
+    .drawer-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .reset-btn {
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid #ccc6ba;
+      background: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      color: #4b4846;
+      cursor: pointer;
+    }
+
+    .pill-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--burgundy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="stationery-viewport" id="stationery-app">
+    <!-- Hand-Drawn Botanical Pine Trees Scattered Across Stationery -->
+    <div class="pine-bg-layer" aria-hidden="true">
+      <svg style="width:0;height:0;position:absolute;">
+        <defs>
+          <g id="botanical-pine-tree">
+            <!-- Central Trunk -->
+            <line x1="35" y1="8" x2="35" y2="86" stroke="#284738" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Organic Layered Pine Needles -->
+            <path d="M35 10 L27 18 M35 10 L43 18 M35 15 L23 25 M35 15 L47 25 M35 21 L20 33 M35 21 L50 33 M35 28 L17 42 M35 28 L53 42 M35 35 L14 51 M35 35 L56 51 M35 43 L11 61 M35 43 L59 61 M35 51 L9 70 M35 51 L61 70 M35 60 L12 77 M35 60 L58 77" stroke="#284738" stroke-width="1.25" stroke-linecap="round"/>
+            <!-- Fine Secondary Needles -->
+            <path d="M29 22 L25 20 M41 22 L45 20 M25 32 L19 30 M45 32 L51 30 M21 43 L14 41 M49 43 L56 41 M18 54 L11 52 M52 54 L59 52 M16 65 L9 63 M54 65 L61 63" stroke="#3c6350" stroke-width="0.9" stroke-linecap="round"/>
+            <!-- Ground Shadow Line -->
+            <line x1="25" y1="86" x2="45" y2="86" stroke="#284738" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+          </g>
+        </defs>
+      </svg>
+
+      <svg class="pine-sketch" style="top: 2%; left: 5%; width: 52px;" viewBox="0 0 70 92"><use href="#botanical-pine-tree"/></svg>
+      <svg class="pine-sketch" style="top: 5%; right: 6%; width: 58px;" viewBox="0 0 70 92"><use href="#botanical-pine-tree"/></svg>
+      <svg class="pine-sketch" style="top: 19%; left: 2%; width: 46px;" viewBox="0 0 70 92"><use href="#botanical-pine-tree"/></svg>
+      <svg class="pine-sketch" style="top: 26%; right: 3%; width: 50px;" viewBox="0 0 70 92"><use href="#botanical-pine-tree"/></svg>
+      <svg class="pine-sketch" style="top: 48%; left: 4%; width: 44px;" viewBox="0 0 70 92"><use href="#botanical-pine-tree"/></svg>
+      <svg class="pine-sketch" style="bottom: 18%; left: 6%; width: 56px;" viewBox="0 0 70 92"><use href="#botanical-pine-tree"/></svg>
+      <svg class="pine-sketch" style="bottom: 12%; right: 5%; width: 54px;" viewBox="0 0 70 92"><use href="#botanical-pine-tree"/></svg>
+      <svg class="pine-sketch" style="bottom: 3%; left: 42%; width: 46px;" viewBox="0 0 70 92"><use href="#botanical-pine-tree"/></svg>
+    </div>
+
+    <!-- =========================================================
+         PAGE 1: CLOSED BURGUNDY ENVELOPE COVER
+         ========================================================= -->
+    <section class="screen active fade-in" id="screen-cover" aria-label="Bìa thiệp mời">
+      <h1 class="cover-greeting font-script" id="disp-cover-title" data-editable="coverTitle">You're Invited!</h1>
+
+      <div class="envelope-stage" id="envelope-trigger">
+        <button type="button" class="envelope-hit-overlay" id="envelope-hit-btn" aria-label="Chạm để mở thiệp mời"></button>
+        <div class="envelope-body">
+          <!-- Tartan Liner & Inner Card -->
+          <div class="envelope-liner">
+            <div class="mini-inner-card">
+              <span class="font-script" id="disp-mini-card" data-editable="miniCardText">Merry Christmas</span>
+            </div>
+          </div>
+
+          <!-- Folded Pocket Flaps -->
+          <div class="env-flap-left"></div>
+          <div class="env-flap-right"></div>
+          <div class="env-flap-bottom"></div>
+
+          <!-- Top Triangular Flap -->
+          <div class="env-flap-top"></div>
+
+          <!-- Forest Green Satin Ribbons -->
+          <div class="ribbon-band-tl"></div>
+          <div class="ribbon-band-br"></div>
+
+          <!-- Lush Ribbon Bows on Two Corners -->
+          <svg class="ribbon-bow-corner ribbon-bow-tl" viewBox="0 0 72 72">
+            <path d="M36 36 C16 14, 4 26, 22 38 C10 48, 25 56, 36 38 Z" fill="#1e392d" stroke="#102119" stroke-width="1.4"/>
+            <path d="M36 36 C56 14, 68 26, 50 38 C62 48, 47 56, 36 38 Z" fill="#284a3b" stroke="#102119" stroke-width="1.4"/>
+            <path d="M33 39 L20 62 L27 59 L35 41 Z" fill="#193026"/>
+            <path d="M39 39 L52 62 L45 59 L37 41 Z" fill="#193026"/>
+            <ellipse cx="36" cy="37" rx="6" ry="5" fill="#14261e" stroke="#c8a049" stroke-width="1"/>
+          </svg>
+
+          <svg class="ribbon-bow-corner ribbon-bow-br" viewBox="0 0 72 72">
+            <path d="M36 36 C16 14, 4 26, 22 38 C10 48, 25 56, 36 38 Z" fill="#1e392d" stroke="#102119" stroke-width="1.4"/>
+            <path d="M36 36 C56 14, 68 26, 50 38 C62 48, 47 56, 36 38 Z" fill="#284a3b" stroke="#102119" stroke-width="1.4"/>
+            <path d="M33 39 L20 62 L27 59 L35 41 Z" fill="#193026"/>
+            <path d="M39 39 L52 62 L45 59 L37 41 Z" fill="#193026"/>
+            <ellipse cx="36" cy="37" rx="6" ry="5" fill="#14261e" stroke="#c8a049" stroke-width="1"/>
+          </svg>
+
+          <!-- Embossed Gold Wax Seal -->
+          <div class="wax-seal-emblem" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 84 84">
+              <defs>
+                <radialGradient id="goldWaxGrad" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#f0d78c"/>
+                  <stop offset="52%" stop-color="#c8a049"/>
+                  <stop offset="100%" stop-color="#8f681d"/>
+                </radialGradient>
+              </defs>
+              <path d="M42 4 C49 4, 56 7, 62 11 C68 15, 74 21, 77 28 C80 35, 80 45, 77 53 C74 61, 67 69, 59 74 C51 79, 38 80, 29 76 C20 72, 11 64, 8 55 C5 46, 5 34, 10 25 C15 16, 23 9, 32 6 C35 5, 39 4, 42 4 Z" fill="url(#goldWaxGrad)"/>
+              <circle cx="42" cy="42" r="27" fill="none" stroke="#805a14" stroke-width="2"/>
+              <circle cx="42" cy="42" r="24" fill="none" stroke="#f7e3a6" stroke-width="0.9" opacity="0.75"/>
+              <!-- Detailed Embossed Pine Tree -->
+              <path d="M42 22 L30 38 H36 L27 50 H34 L25 60 H59 L50 50 H57 L48 38 H54 Z" fill="#997020"/>
+              <rect x="40" y="59" width="4" height="5" fill="#805a14"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="tap-hint font-script" id="disp-tap-hint" data-editable="tapHintText">Tap to open</button>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: MAIN INVITATION CARD
+         ========================================================= -->
+    <section class="screen" id="screen-invitation" aria-label="Nội dung thiệp mời chính">
+      <!-- Opened Burgundy Envelope Header with Tartan Liner -->
+      <div class="open-envelope-header" aria-hidden="true">
+        <div class="open-env-flap"></div>
+        <div class="open-env-liner"></div>
+        <div class="peek-merry-card">
+          <span class="font-script" id="disp-peek-card">Merry<br/>Christmas</span>
+        </div>
+      </div>
+
+      <!-- Striped Border Card -->
+      <div class="invitation-card-wrapper">
+        <div class="invitation-inner-paper">
+          <!-- Hanging Bauble Trigger to Details Page -->
+          <button type="button" class="ornament-trigger-btn" id="btn-to-details" aria-label="Xem chi tiết tiệc">
+            <div class="ornament-cap"></div>
+            <div class="ornament-bauble">
+              <span class="ornament-small-label">TAP HERE FOR</span>
+              <span class="ornament-main-label">Details</span>
+            </div>
+          </button>
+
+          <!-- Lush Botanical Pine & Berry Wreath -->
+          <div class="wreath-container">
+            <svg class="wreath-svg-bg" viewBox="0 0 330 340" preserveAspectRatio="none">
+              <!-- Outer & Inner Evergreen Wreath Branches -->
+              <ellipse cx="165" cy="182" rx="146" ry="144" fill="none" stroke="#1f3a2e" stroke-width="6" stroke-dasharray="12 5"/>
+              <ellipse cx="165" cy="182" rx="139" ry="137" fill="none" stroke="#2e5242" stroke-width="4.5" stroke-dasharray="8 6"/>
+              <ellipse cx="165" cy="182" rx="133" ry="131" fill="none" stroke="#48705d" stroke-width="2" stroke-dasharray="4 7"/>
+              <ellipse cx="165" cy="182" rx="128" ry="126" fill="none" stroke="#c8a049" stroke-width="1.1" opacity="0.7"/>
+
+              <!-- Pine Sprigs & Holly Berry Clusters Around the Wreath -->
+              <g fill="#8a1d24">
+                <circle cx="54" cy="92" r="4.5"/><circle cx="62" cy="86" r="3.5"/><circle cx="58" cy="99" r="3.2"/>
+                <circle cx="276" cy="92" r="4.5"/><circle cx="268" cy="86" r="3.5"/><circle cx="272" cy="99" r="3.2"/>
+                <circle cx="22" cy="182" r="4.5"/><circle cx="27" cy="174" r="3.5"/>
+                <circle cx="308" cy="182" r="4.5"/><circle cx="303" cy="174" r="3.5"/>
+                <circle cx="56" cy="274" r="4.5"/><circle cx="64" cy="280" r="3.5"/>
+                <circle cx="274" cy="274" r="4.5"/><circle cx="266" cy="280" r="3.5"/>
+                <circle cx="165" cy="324" r="4.5"/><circle cx="157" cy="322" r="3.5"/><circle cx="173" cy="322" r="3.5"/>
+              </g>
+
+              <!-- Gold Accent Berries -->
+              <g fill="#c8a049">
+                <circle cx="98" cy="54" r="3"/>
+                <circle cx="232" cy="54" r="3"/>
+                <circle cx="34" cy="232" r="3"/>
+                <circle cx="296" cy="232" r="3"/>
+                <circle cx="112" cy="314" r="3"/>
+                <circle cx="218" cy="314" r="3"/>
+              </g>
+
+              <!-- Top Burgundy Velvet Bow Positioned High Above Text -->
+              <g transform="translate(165, 26)">
+                <path d="M0 0 C-26 -22, -48 -5, -22 10 C-34 21, -14 25, 0 8 Z" fill="#7c1820" stroke="#4a0b10" stroke-width="1.4"/>
+                <path d="M0 0 C26 -22, 48 -5, 22 10 C34 21, 14 25, 0 8 Z" fill="#8a1d24" stroke="#4a0b10" stroke-width="1.4"/>
+                <path d="M-4 6 L-19 32 L-11 29 L-1 9 Z" fill="#6e141a"/>
+                <path d="M4 6 L19 32 L11 29 L1 9 Z" fill="#6e141a"/>
+                <ellipse cx="0" cy="3" rx="7.5" ry="6" fill="#590e13" stroke="#c8a049" stroke-width="1.2"/>
+              </g>
+            </svg>
+
+            <div class="wreath-content">
+              <p class="inv-kicker" id="disp-inv-kicker" data-editable="invKicker">YOU'RE INVITED TO</p>
+              <h2 class="inv-script-title" id="disp-event-title" data-editable="eventTitle">Christmas Party</h2>
+              <p class="inv-subcopy" id="disp-inv-subcopy" data-editable="invSubcopy">COME JOIN US FOR THE PARTY</p>
+              <p class="inv-hosted-label" id="disp-hosted-label" data-editable="hostedLabel">HOSTED BY</p>
+              <p class="inv-host-names" id="disp-host-names" data-editable="hostNames">GTP' 26</p>
+            </div>
+          </div>
+
+          <!-- Date & Time Block -->
+          <div class="datetime-row">
+            <div class="dt-side" id="disp-day-of-week" data-editable="dayOfWeek">THURSDAY</div>
+            <div class="dt-center">
+              <span class="dt-month" id="disp-month" data-editable="month">DECEMBER</span>
+              <span class="dt-day" id="disp-day-num" data-editable="dayNum">24</span>
+            </div>
+            <div class="dt-side" id="disp-time" data-editable="time">AT 3:00 PM</div>
+          </div>
+
+          <!-- Venue Address & Google Maps Link -->
+          <p class="venue-address" id="disp-address" data-editable="address">10 Tân Trào, Vinamilk Tower</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=10+T%C3%A2n+Tr%C3%A0o%2C+Vinamilk+Tower"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="maps-pill-btn"
+            id="disp-maps-link"
+          >
+            GOOGLE MAPS
+          </a>
+        </div>
+      </div>
+
+      <!-- Santa's Sleigh & 4 Reindeer Silhouette -->
+      <svg class="sleigh-divider" viewBox="0 0 380 50" aria-hidden="true">
+        <path d="M12 38 Q 190 12, 368 34" fill="none" stroke="#c8a049" stroke-width="1" stroke-dasharray="3 4"/>
+        <!-- Sleigh -->
+        <g transform="translate(52, 13)" fill="#1f3a2e">
+          <path d="M4 19 H36 C40 19, 42 15, 40 11 L37 11 C38 14, 36 16, 33 16 H8 C5 16, 4 13, 6 10 L4 9 C1 13, 1 19, 4 19 Z"/>
+          <path d="M10 15 L8 6 H23 L27 15 Z"/>
+          <circle cx="17" cy="5" r="3.2"/>
+        </g>
+        <!-- Reindeer Team -->
+        <g transform="translate(124, 11)" fill="#1f3a2e">
+          <ellipse cx="14" cy="12" rx="7.5" ry="3.6"/>
+          <circle cx="22" cy="7" r="2.6"/>
+          <path d="M22 5 L21 1 M23 5 L25 1" stroke="#1f3a2e" stroke-width="1.2"/>
+          <path d="M9 15 L6 22 M12 15 L11 22 M17 15 L19 22 M19 15 L22 22" stroke="#1f3a2e" stroke-width="1.4"/>
+        </g>
+        <g transform="translate(172, 9)" fill="#1f3a2e">
+          <ellipse cx="14" cy="12" rx="7.5" ry="3.6"/>
+          <circle cx="22" cy="7" r="2.6"/>
+          <path d="M22 5 L21 1 M23 5 L25 1" stroke="#1f3a2e" stroke-width="1.2"/>
+          <path d="M9 15 L6 22 M12 15 L11 22 M17 15 L19 22 M19 15 L22 22" stroke="#1f3a2e" stroke-width="1.4"/>
+        </g>
+        <g transform="translate(220, 7)" fill="#1f3a2e">
+          <ellipse cx="14" cy="12" rx="7.5" ry="3.6"/>
+          <circle cx="22" cy="7" r="2.6"/>
+          <path d="M22 5 L21 1 M23 5 L25 1" stroke="#1f3a2e" stroke-width="1.2"/>
+          <path d="M9 15 L6 22 M12 15 L11 22 M17 15 L19 22 M19 15 L22 22" stroke="#1f3a2e" stroke-width="1.4"/>
+        </g>
+        <g transform="translate(268, 6)" fill="#1f3a2e">
+          <ellipse cx="14" cy="12" rx="7.5" ry="3.6"/>
+          <circle cx="22" cy="7" r="2.6"/>
+          <path d="M22 5 L21 1 M23 5 L25 1" stroke="#1f3a2e" stroke-width="1.2"/>
+          <path d="M9 15 L6 22 M12 15 L11 22 M17 15 L19 22 M19 15 L22 22" stroke="#1f3a2e" stroke-width="1.4"/>
+        </g>
+      </svg>
+
+      <!-- Countdown Timer to Midnight Dec 25 (00:00) -->
+      <div class="countdown-box">
+        <div class="countdown-grid">
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-text">Days</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-text">Hours</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-text">Mins</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-text">Secs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: DETAILS SHEET
+         ========================================================= -->
+    <section class="screen" id="screen-details" aria-label="Chi tiết sự kiện">
+      <!-- Top Tartan Plaid Header Arch + GO BACK Pill -->
+      <div class="details-tartan-banner">
+        <button type="button" class="go-back-btn" id="btn-back-invitation">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>GO BACK</span>
+        </button>
+      </div>
+
+      <div class="details-top-wrap">
+        <!-- Lush Pine & Berry Garland Above Title -->
+        <svg class="details-header-garland" viewBox="0 0 380 48" aria-hidden="true">
+          <path d="M14 14 Q 190 42, 366 14" fill="none" stroke="#1f3a2e" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Pine Needles Along Garland -->
+          <path d="M36 18 L28 29 M56 21 L48 33 M80 24 L72 36 M106 27 L99 39 M134 29 L128 41 M162 31 L158 43 M190 31 L190 44 M218 31 L222 43 M246 29 L252 41 M274 27 L281 39 M300 24 L308 36 M324 21 L332 33 M344 18 L352 29" stroke="#2b4d3e" stroke-width="2" stroke-linecap="round"/>
+          <!-- Holly Berries & Gold Accents -->
+          <circle cx="72" cy="24" r="4" fill="#8a1d24"/><circle cx="79" cy="27" r="3" fill="#6e141a"/>
+          <circle cx="145" cy="30" r="4" fill="#8a1d24"/>
+          <circle cx="190" cy="31" r="4.5" fill="#c8a049"/>
+          <circle cx="235" cy="30" r="4" fill="#8a1d24"/>
+          <circle cx="308" cy="24" r="4" fill="#8a1d24"/><circle cx="301" cy="27" r="3" fill="#6e141a"/>
+        </svg>
+
+        <h2 class="details-main-title" id="disp-details-heading" data-editable="detailsHeading">Details</h2>
+
+        <!-- Block 1: Food & Bites (Vintage Festive Banquet Platter Illustration) -->
+        <div class="details-section">
+          <div class="details-text-col">
+            <h3 class="detail-block-title" id="disp-food-title" data-editable="foodTitle">Food &amp; Bites</h3>
+            <p class="detail-block-desc" id="disp-food-desc" data-editable="foodDesc">Thưởng thức bữa tiệc mặn ấm cúng cùng các món ăn hấp dẫn.</p>
+          </div>
+          <div class="details-illus-col" aria-hidden="true">
+            <svg width="88" height="84" viewBox="0 0 96 90">
+              <!-- Pedestal Platter -->
+              <ellipse cx="48" cy="64" rx="34" ry="8" fill="#efe9da" stroke="#1f3a2e" stroke-width="1.5"/>
+              <path d="M40 64 L36 74 H60 L56 64" fill="#e5decb" stroke="#1f3a2e" stroke-width="1.5"/>
+              <line x1="30" y1="74" x2="66" y2="74" stroke="#1f3a2e" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Savory Feast & Garnishes -->
+              <path d="M22 61 C22 42, 74 42, 74 61" fill="#fcfaf4" stroke="#1f3a2e" stroke-width="1.5"/>
+              <path d="M28 56 Q38 49 48 56 Q58 49 68 56" fill="none" stroke="#c8a049" stroke-width="1.4"/>
+              <!-- Rosemary & Berries Garnish -->
+              <circle cx="48" cy="40" r="3.5" fill="#8a1d24"/>
+              <circle cx="54" cy="42" r="2.8" fill="#8a1d24"/>
+              <path d="M38 42 Q43 36 48 40 Q53 36 58 42" fill="none" stroke="#2b4d3e" stroke-width="1.5"/>
+              <!-- Warm Aroma Wisps -->
+              <path d="M34 31 Q36 25 34 20 M48 28 Q50 22 48 17 M62 31 Q64 25 62 20" fill="none" stroke="#8a1d24" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Block 2: Holiday Sips (Vintage Coupe Glasses with Berries & Rosemary) -->
+        <div class="details-section reverse">
+          <div class="details-text-col">
+            <h3 class="detail-block-title" id="disp-sips-title" data-editable="sipsTitle">Holiday Sips</h3>
+            <p class="detail-block-desc" id="disp-sips-desc" data-editable="sipsDesc">Nhâm nhi các loại trà ấm, nước trái cây và thức uống đặc trưng mùa lễ hội.</p>
+          </div>
+          <div class="details-illus-col" aria-hidden="true">
+            <svg width="88" height="84" viewBox="0 0 96 90">
+              <!-- Left Coupe Glass -->
+              <path d="M22 26 H52 C52 40, 43 46, 37 46 C31 46, 22 40, 22 26 Z" fill="#f5e4c8" stroke="#1f3a2e" stroke-width="1.5"/>
+              <line x1="37" y1="46" x2="37" y2="70" stroke="#1f3a2e" stroke-width="1.5"/>
+              <ellipse cx="37" cy="70" rx="11" ry="3" fill="none" stroke="#1f3a2e" stroke-width="1.5"/>
+              <!-- Right Tall Flute Glass -->
+              <path d="M56 22 H74 L71 48 C70 52, 60 52, 59 48 Z" fill="#edd1d4" stroke="#1f3a2e" stroke-width="1.5"/>
+              <line x1="65" y1="51" x2="65" y2="70" stroke="#1f3a2e" stroke-width="1.5"/>
+              <ellipse cx="65" cy="70" rx="9" ry="2.8" fill="none" stroke="#1f3a2e" stroke-width="1.5"/>
+              <!-- Festive Garnish Sprig & Berries -->
+              <path d="M44 26 L53 15" stroke="#1f3a2e" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="47" cy="23" r="3" fill="#8a1d24"/>
+              <circle cx="51" cy="20" r="2.6" fill="#8a1d24"/>
+              <path d="M68 22 L77 13" stroke="#2b4d3e" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Block 3: Surprise Gift (Vintage Engraved Gift Box with Lush Ribbon Bow) -->
+        <div class="details-section">
+          <div class="details-text-col">
+            <h3 class="detail-block-title" id="disp-gift-title" data-editable="giftTitle">Surprise Gift</h3>
+            <p class="detail-block-desc" id="disp-gift-desc" data-editable="giftDesc">Hãy mang một món quà bí mật có giá trị từ 100.000 đồng dành cho một người đồng nghiệp đáng yêu nhé!</p>
+          </div>
+          <div class="details-illus-col" aria-hidden="true">
+            <svg width="88" height="84" viewBox="0 0 96 90">
+              <!-- Gift Box Body -->
+              <rect x="24" y="38" width="48" height="36" rx="3" fill="#fcfaf4" stroke="#1f3a2e" stroke-width="1.5"/>
+              <!-- Subtle Engraved Hatching -->
+              <line x1="28" y1="45" x2="28" y2="70" stroke="#c8a049" stroke-width="0.9" opacity="0.6"/>
+              <line x1="68" y1="45" x2="68" y2="70" stroke="#c8a049" stroke-width="0.9" opacity="0.6"/>
+              <!-- Gift Box Lid -->
+              <rect x="20" y="30" width="56" height="9" rx="2" fill="#efe9da" stroke="#1f3a2e" stroke-width="1.5"/>
+              <!-- Burgundy Vertical & Horizontal Ribbon -->
+              <rect x="44" y="30" width="8" height="44" fill="#7c1820" stroke="#4a0b10" stroke-width="1"/>
+              <!-- Lush Top Ribbon Bow -->
+              <path d="M48 30 C34 15, 22 23, 39 30 Z" fill="#8a1d24" stroke="#4a0b10" stroke-width="1.2"/>
+              <path d="M48 30 C62 15, 74 23, 57 30 Z" fill="#8a1d24" stroke="#4a0b10" stroke-width="1.2"/>
+              <circle cx="48" cy="29" r="4" fill="#6e141a" stroke="#c8a049" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Block 4: Dress Code -->
+        <div class="dresscode-card">
+          <h3 class="detail-block-title" id="disp-dress-title" data-editable="dressTitle">Dress Code</h3>
+          <p class="detail-block-desc" id="disp-dress-desc" data-editable="dressDesc">Tự tin diện phong cách của bạn và ưu tiên các gam màu Giáng sinh dưới đây nhé!</p>
+          <div class="swatch-row">
+            <span class="dress-swatch" id="swatch-1" style="background-color: #6e141a;" title="Đỏ rượu vang"></span>
+            <span class="dress-swatch" id="swatch-2" style="background-color: #1f3a2e;" title="Xanh thông"></span>
+            <span class="dress-swatch" id="swatch-3" style="background-color: #c8a049;" title="Vàng ánh kim"></span>
+            <span class="dress-swatch" id="swatch-4" style="background-color: #ffffff;" title="Trắng tinh khôi"></span>
+          </div>
+        </div>
+
+        <!-- Full-Width Pine & Berry Garland Divider -->
+        <svg class="mid-garland-divider" viewBox="0 0 380 36" aria-hidden="true">
+          <path d="M14 18 Q 190 26, 366 18" fill="none" stroke="#1f3a2e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 19 L34 27 M75 20 L69 29 M115 21 L109 30 M155 22 L150 31 M190 22 L190 31 M225 22 L230 31 M265 21 L271 30 M305 20 L311 29 M340 19 L346 27" stroke="#2b4d3e" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="95" cy="20" r="3.5" fill="#8a1d24"/>
+          <circle cx="190" cy="22" r="4.2" fill="#c8a049"/>
+          <circle cx="285" cy="20" r="3.5" fill="#8a1d24"/>
+        </svg>
+
+        <!-- 4 Engraved Fine-Line Icons Row (No Music Icon) -->
+        <div class="highlights-grid">
+          <div class="highlight-item">
+            <div class="highlight-icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                <path d="M7 4h10l-1.2 6.5a3.8 3.8 0 0 1-7.6 0L7 4z"/>
+                <path d="M12 14.3V20M8.5 20h7"/>
+              </svg>
+            </div>
+            <span class="highlight-label" id="disp-icon-1" data-editable="icon1Label">Holiday<br/>Sips</span>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                <circle cx="12" cy="12" r="5.5"/>
+                <path d="M4 5v5a2 2 0 0 0 2 2v7M20 5v14M18 5v4a2 2 0 0 0 2 2"/>
+              </svg>
+            </div>
+            <span class="highlight-label" id="disp-icon-2" data-editable="icon2Label">Festive<br/>Food</span>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                <circle cx="12" cy="14" r="6"/>
+                <path d="M10 8h4v2h-4zM12 5v3"/>
+                <path d="M7 14h10"/>
+              </svg>
+            </div>
+            <span class="highlight-label" id="disp-icon-3" data-editable="icon3Label">Good<br/>Moments</span>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                <rect x="4" y="7" width="16" height="12" rx="2"/>
+                <circle cx="12" cy="13" r="3"/>
+                <path d="M9 7l1.5-2h3L15 7"/>
+              </svg>
+            </div>
+            <span class="highlight-label" id="disp-icon-4" data-editable="icon4Label">Photo<br/>Memories</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Forest Green Wave Footer -->
+      <footer class="details-footer-wave">
+        <h3 class="footer-script-title" id="disp-footer-title" data-editable="footerTitle">Get In Touch</h3>
+        <p class="footer-contact-text" id="disp-footer-contact" data-editable="footerContact">alo GTP nhé</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Hidden Edit Trigger (Revealed only via ?edit=1, Ctrl+E, or 5 quick taps on main script titles) -->
+  <button type="button" class="edit-trigger-btn" id="open-editor-btn" aria-label="Chỉnh sửa thiệp">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+    </svg>
+    <span>Chỉnh sửa</span>
+  </button>
+
+  <!-- Customization Drawer -->
+  <div class="editor-drawer-backdrop" id="editor-drawer" aria-hidden="true">
+    <div class="editor-drawer-sheet">
+      <div class="drawer-header">
+        <span class="drawer-title">Tùy chỉnh nội dung thiệp mời</span>
+        <button type="button" class="reset-btn" id="close-editor-btn">Đóng</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab-btn active" data-tab="cover">1. Bìa thiệp</button>
+        <button type="button" class="drawer-tab-btn" data-tab="invitation">2. Thiệp chính</button>
+        <button type="button" class="drawer-tab-btn" data-tab="details">3. Chi tiết</button>
+      </div>
+
+      <!-- Tab 1: Cover -->
+      <div class="drawer-tab-panel active" id="tab-panel-cover">
+        <div class="field-group">
+          <label for="inp-cover-title">Lời chào trang bìa</label>
+          <input type="text" id="inp-cover-title" value="You're Invited!" />
+        </div>
+        <div class="field-group">
+          <label for="inp-mini-card">Chữ trên thiệp nhỏ bên trong phong bì</label>
+          <input type="text" id="inp-mini-card" value="Merry Christmas" />
+        </div>
+        <div class="field-group">
+          <label for="inp-tap-hint">Dòng hướng dẫn mở thiệp</label>
+          <input type="text" id="inp-tap-hint" value="Tap to open" />
+        </div>
+      </div>
+
+      <!-- Tab 2: Main Invitation -->
+      <div class="drawer-tab-panel" id="tab-panel-invitation">
+        <div class="field-group">
+          <label for="inp-inv-kicker">Dòng mở đầu</label>
+          <input type="text" id="inp-inv-kicker" value="YOU'RE INVITED TO" />
+        </div>
+        <div class="field-group">
+          <label for="inp-event-title">Tên sự kiện</label>
+          <input type="text" id="inp-event-title" value="Christmas Party" />
+        </div>
+        <div class="field-group">
+          <label for="inp-inv-subcopy">Lời mời phụ</label>
+          <input type="text" id="inp-inv-subcopy" value="COME JOIN US FOR THE PARTY" />
+        </div>
+        <div class="field-group">
+          <label for="inp-host-names">Đơn vị / Người tổ chức</label>
+          <input type="text" id="inp-host-names" value="GTP' 26" />
+        </div>
+        <div class="field-group">
+          <label for="inp-day-of-week">Thứ trong tuần</label>
+          <input type="text" id="inp-day-of-week" value="THURSDAY" />
+        </div>
+        <div class="field-group">
+          <label for="inp-month">Tháng</label>
+          <input type="text" id="inp-month" value="DECEMBER" />
+        </div>
+        <div class="field-group">
+          <label for="inp-day-num">Ngày</label>
+          <input type="text" id="inp-day-num" value="24" />
+        </div>
+        <div class="field-group">
+          <label for="inp-time">Giờ bắt đầu</label>
+          <input type="text" id="inp-time" value="AT 3:00 PM" />
+        </div>
+        <div class="field-group">
+          <label for="inp-address">Địa chỉ địa điểm</label>
+          <input type="text" id="inp-address" value="10 Tân Trào, Vinamilk Tower" />
+        </div>
+        <div class="field-group">
+          <label for="inp-countdown-target">Mốc đếm ngược (YYYY-MM-DDTHH:MM)</label>
+          <input type="datetime-local" id="inp-countdown-target" />
+        </div>
+      </div>
+
+      <!-- Tab 3: Details -->
+      <div class="drawer-tab-panel" id="tab-panel-details">
+        <div class="field-group">
+          <label for="inp-food-title">Tiêu đề mục 1</label>
+          <input type="text" id="inp-food-title" value="Food & Bites" />
+        </div>
+        <div class="field-group">
+          <label for="inp-food-desc">Nội dung mục 1</label>
+          <textarea id="inp-food-desc">Thưởng thức bữa tiệc mặn ấm cúng cùng các món ăn hấp dẫn.</textarea>
+        </div>
+        <div class="field-group">
+          <label for="inp-sips-title">Tiêu đề mục 2</label>
+          <input type="text" id="inp-sips-title" value="Holiday Sips" />
+        </div>
+        <div class="field-group">
+          <label for="inp-sips-desc">Nội dung mục 2</label>
+          <textarea id="inp-sips-desc">Nhâm nhi các loại trà ấm, nước trái cây và thức uống đặc trưng mùa lễ hội.</textarea>
+        </div>
+        <div class="field-group">
+          <label for="inp-gift-title">Tiêu đề mục 3</label>
+          <input type="text" id="inp-gift-title" value="Surprise Gift" />
+        </div>
+        <div class="field-group">
+          <label for="inp-gift-desc">Nội dung mục 3</label>
+          <textarea id="inp-gift-desc">Hãy mang một món quà bí mật có giá trị từ 100.000 đồng dành cho một người đồng nghiệp đáng yêu nhé!</textarea>
+        </div>
+        <div class="field-group">
+          <label for="inp-dress-desc">Nội dung Dress Code</label>
+          <textarea id="inp-dress-desc">Tự tin diện phong cách của bạn và ưu tiên các gam màu Giáng sinh dưới đây nhé!</textarea>
+        </div>
+        <div class="field-group">
+          <label>4 màu Dress Code</label>
+          <div class="swatch-inputs-row">
+            <input type="color" id="inp-swatch-1" value="#6e141a" />
+            <input type="color" id="inp-swatch-2" value="#1f3a2e" />
+            <input type="color" id="inp-swatch-3" value="#c8a049" />
+            <input type="color" id="inp-swatch-4" value="#ffffff" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="inp-footer-contact">Thông tin liên hệ cuối trang</label>
+          <input type="text" id="inp-footer-contact" value="alo GTP nhé" />
+        </div>
+      </div>
+
+      <label class="inline-toggle-row">
+        <span>Chạm trực tiếp vào chữ trên thiệp để sửa</span>
+        <input type="checkbox" id="toggle-inline-edit" />
+      </label>
+
+      <div class="drawer-actions-bar">
+        <button type="button" class="reset-btn" id="reset-editor-btn">Khôi phục</button>
+        <button type="button" class="reset-btn" id="export-clean-btn" style="border-color: var(--forest); color: var(--forest);">Tải file gửi khách</button>
+        <button type="button" class="pill-btn" id="done-editor-btn">XONG</button>
+      </div>
+      <p id="export-status-msg" style="display:none; margin-top:8px; font-size:11px; color:var(--forest); font-weight:600; text-align:center;"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'christmas_invitation_classic_v10';
+      const stationeryApp = document.getElementById('stationery-app');
+
+      const screens = {
+        cover: document.getElementById('screen-cover'),
+        invitation: document.getElementById('screen-invitation'),
+        details: document.getElementById('screen-details')
+      };
+
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const envelopeHitBtn = document.getElementById('envelope-hit-btn');
+      const tapHintBtn = document.getElementById('disp-tap-hint');
+      const btnToDetails = document.getElementById('btn-to-details');
+      const btnBackInvitation = document.getElementById('btn-back-invitation');
+
+      let isEnvelopeOpening = false;
+      let inlineEditMode = false;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      // Always start on Page 1 (Closed Envelope Cover)
+      function resetToCover() {
+        isEnvelopeOpening = false;
+        if (envelopeTrigger) {
+          envelopeTrigger.classList.remove('is-opening');
+        }
+        Object.keys(screens).forEach((key) => {
+          const el = screens[key];
+          if (!el) return;
+          if (key === 'cover') {
+            el.classList.add('active', 'fade-in');
+          } else {
+            el.classList.remove('active', 'fade-in');
+          }
+        });
+        window.scrollTo(0, 0);
+        if (stationeryApp) stationeryApp.scrollTop = 0;
+      }
+
+      function navigateTo(targetKey) {
+        Object.keys(screens).forEach((key) => {
+          const el = screens[key];
+          if (!el) return;
+          el.classList.remove('active', 'fade-in');
+        });
+        const nextScreen = screens[targetKey];
+        if (nextScreen) {
+          nextScreen.classList.add('active');
+          void nextScreen.offsetWidth;
+          nextScreen.classList.add('fade-in');
+        }
+        window.scrollTo(0, 0);
+        if (stationeryApp) stationeryApp.scrollTop = 0;
+      }
+
+      function handleOpenEnvelope(e) {
+        if (inlineEditMode && e && e.target === tapHintBtn) {
+          return;
+        }
+        if (isEnvelopeOpening) return;
+        isEnvelopeOpening = true;
+
+        if (envelopeTrigger) {
+          envelopeTrigger.classList.add('is-opening');
+        }
+
+        setTimeout(() => {
+          navigateTo('invitation');
+          setTimeout(() => {
+            isEnvelopeOpening = false;
+            if (envelopeTrigger) {
+              envelopeTrigger.classList.remove('is-opening');
+            }
+          }, 250);
+        }, 620);
+      }
+
+      window.__openInvitation = handleOpenEnvelope;
+
+      function bindReliableTap(el, handler) {
+        if (!el) return;
+        el.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        el.addEventListener('touchend', (e) => {
+          if (e.changedTouches && e.changedTouches.length > 0) {
+            const dx = Math.abs(e.changedTouches[0].clientX - touchStartX);
+            const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+            if (dx > 18 || dy > 18) return;
+          }
+          if (e.cancelable) e.preventDefault();
+          handler(e);
+        }, { passive: false });
+
+        el.addEventListener('click', (e) => {
+          handler(e);
+        });
+      }
+
+      // Bind reliable touch + click handlers for opening the envelope
+      [envelopeHitBtn, envelopeTrigger, tapHintBtn].forEach((el) => {
+        bindReliableTap(el, handleOpenEnvelope);
+      });
+
+      bindReliableTap(btnToDetails, () => navigateTo('details'));
+      bindReliableTap(btnBackInvitation, () => navigateTo('invitation'));
+
+      // Ensure Page 1 is always shown whenever the file is opened or reloaded
+      resetToCover();
+      window.addEventListener('DOMContentLoaded', resetToCover);
+      window.addEventListener('load', resetToCover);
+      window.addEventListener('pageshow', resetToCover);
+
+      // Countdown Timer to Midnight Dec 25 (00:00)
+      function getDefaultChristmasMidnightISO() {
+        const now = new Date();
+        let year = now.getFullYear();
+        const candidate = new Date(year, 11, 25, 0, 0, 0);
+        if (now.getTime() >= candidate.getTime()) {
+          year += 1;
+        }
+        return `${year}-12-25T00:00`;
+      }
+
+      let countdownTargetStr = getDefaultChristmasMidnightISO();
+      const inpCountdownTarget = document.getElementById('inp-countdown-target');
+      if (inpCountdownTarget) {
+        inpCountdownTarget.value = countdownTargetStr;
+      }
+
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const targetDate = new Date(countdownTargetStr);
+        const now = new Date();
+        const diff = Math.max(0, targetDate.getTime() - now.getTime());
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMins) cdMins.textContent = String(mins).padStart(2, '0');
+        if (cdSecs) cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // =========================================================
+      // DISCREET OWNER CUSTOMIZATION LOGIC
+      // =========================================================
+      const openEditorBtn = document.getElementById('open-editor-btn');
+      const editorDrawer = document.getElementById('editor-drawer');
+      const closeEditorBtn = document.getElementById('close-editor-btn');
+      const doneEditorBtn = document.getElementById('done-editor-btn');
+      const resetEditorBtn = document.getElementById('reset-editor-btn');
+      const exportCleanBtn = document.getElementById('export-clean-btn');
+      const exportStatusMsg = document.getElementById('export-status-msg');
+      const toggleInlineEdit = document.getElementById('toggle-inline-edit');
+
+      function revealEditButton() {
+        if (openEditorBtn) {
+          openEditorBtn.classList.add('visible');
+        }
+      }
+
+      // Reveal via ?edit=1 URL parameter
+      if (window.location.search.indexOf('edit=1') !== -1) {
+        revealEditButton();
+      }
+
+      // Reveal via Ctrl+E / Cmd+E
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          revealEditButton();
+          if (editorDrawer) editorDrawer.classList.add('open');
+        }
+      });
+
+      // Reveal via 5 quick taps on main titles
+      let secretTapCount = 0;
+      let secretTapTimer = null;
+      ['disp-cover-title', 'disp-event-title', 'disp-details-heading'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', () => {
+          secretTapCount += 1;
+          clearTimeout(secretTapTimer);
+          secretTapTimer = setTimeout(() => {
+            secretTapCount = 0;
+          }, 1800);
+          if (secretTapCount >= 5) {
+            secretTapCount = 0;
+            revealEditButton();
+            if (editorDrawer) editorDrawer.classList.add('open');
+          }
+        });
+      });
+
+      if (openEditorBtn && editorDrawer) {
+        openEditorBtn.addEventListener('click', () => editorDrawer.classList.add('open'));
+      }
+      if (closeEditorBtn && editorDrawer) {
+        closeEditorBtn.addEventListener('click', () => editorDrawer.classList.remove('open'));
+      }
+      if (doneEditorBtn && editorDrawer) {
+        doneEditorBtn.addEventListener('click', () => editorDrawer.classList.remove('open'));
+      }
+      if (editorDrawer) {
+        editorDrawer.addEventListener('click', (e) => {
+          if (e.target === editorDrawer) editorDrawer.classList.remove('open');
+        });
+      }
+
+      // Drawer Tabs
+      const tabBtns = document.querySelectorAll('.drawer-tab-btn');
+      const tabPanels = document.querySelectorAll('.drawer-tab-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach((b) => b.classList.remove('active'));
+          tabPanels.forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          const panel = document.getElementById('tab-panel-' + target);
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      // Field Bindings
+      const fieldMap = [
+        { inp: 'inp-cover-title', disp: 'disp-cover-title', key: 'coverTitle' },
+        { inp: 'inp-mini-card', disp: 'disp-mini-card', key: 'miniCardText' },
+        { inp: 'inp-tap-hint', disp: 'disp-tap-hint', key: 'tapHintText' },
+        { inp: 'inp-inv-kicker', disp: 'disp-inv-kicker', key: 'invKicker' },
+        { inp: 'inp-event-title', disp: 'disp-event-title', key: 'eventTitle' },
+        { inp: 'inp-inv-subcopy', disp: 'disp-inv-subcopy', key: 'invSubcopy' },
+        { inp: 'inp-host-names', disp: 'disp-host-names', key: 'hostNames' },
+        { inp: 'inp-day-of-week', disp: 'disp-day-of-week', key: 'dayOfWeek' },
+        { inp: 'inp-month', disp: 'disp-month', key: 'month' },
+        { inp: 'inp-day-num', disp: 'disp-day-num', key: 'dayNum' },
+        { inp: 'inp-time', disp: 'disp-time', key: 'time' },
+        { inp: 'inp-address', disp: 'disp-address', key: 'address' },
+        { inp: 'inp-food-title', disp: 'disp-food-title', key: 'foodTitle' },
+        { inp: 'inp-food-desc', disp: 'disp-food-desc', key: 'foodDesc' },
+        { inp: 'inp-sips-title', disp: 'disp-sips-title', key: 'sipsTitle' },
+        { inp: 'inp-sips-desc', disp: 'disp-sips-desc', key: 'sipsDesc' },
+        { inp: 'inp-gift-title', disp: 'disp-gift-title', key: 'giftTitle' },
+        { inp: 'inp-gift-desc', disp: 'disp-gift-desc', key: 'giftDesc' },
+        { inp: 'inp-dress-desc', disp: 'disp-dress-desc', key: 'dressDesc' },
+        { inp: 'inp-footer-contact', disp: 'disp-footer-contact', key: 'footerContact' }
+      ];
+
+      function updateMapsLink(addressText) {
+        const mapsLink = document.getElementById('disp-maps-link');
+        if (mapsLink && addressText) {
+          mapsLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addressText);
+        }
+      }
+
+      function saveState() {
+        try {
+          const data = { countdownTarget: countdownTargetStr, swatches: [] };
+          fieldMap.forEach((f) => {
+            const dispEl = document.getElementById(f.disp);
+            if (dispEl) data[f.key] = dispEl.textContent;
+          });
+          for (let i = 1; i <= 4; i++) {
+            const swInp = document.getElementById('inp-swatch-' + i);
+            if (swInp) data.swatches.push(swInp.value);
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          fieldMap.forEach((f) => {
+            if (typeof data[f.key] === 'string') {
+              const dispEl = document.getElementById(f.disp);
+              const inpEl = document.getElementById(f.inp);
+              if (dispEl) dispEl.textContent = data[f.key];
+              if (inpEl) inpEl.value = data[f.key];
+              if (f.key === 'address') updateMapsLink(data[f.key]);
+            }
+          });
+          if (data.countdownTarget) {
+            countdownTargetStr = data.countdownTarget;
+            if (inpCountdownTarget) inpCountdownTarget.value = countdownTargetStr;
+            updateCountdown();
+          }
+          if (Array.isArray(data.swatches)) {
+            data.swatches.forEach((hex, idx) => {
+              const sw = document.getElementById('swatch-' + (idx + 1));
+              const swInp = document.getElementById('inp-swatch-' + (idx + 1));
+              if (sw && hex) sw.style.backgroundColor = hex;
+              if (swInp && hex) swInp.value = hex;
+            });
+          }
+        } catch (err) {}
+      }
+
+      fieldMap.forEach((f) => {
+        const inpEl = document.getElementById(f.inp);
+        const dispEl = document.getElementById(f.disp);
+        if (!inpEl || !dispEl) return;
+
+        inpEl.addEventListener('input', () => {
+          dispEl.textContent = inpEl.value;
+          if (f.key === 'address') updateMapsLink(inpEl.value);
+          saveState();
+        });
+
+        dispEl.addEventListener('input', () => {
+          inpEl.value = dispEl.textContent;
+          if (f.key === 'address') updateMapsLink(dispEl.textContent);
+          saveState();
+        });
+      });
+
+      for (let i = 1; i <= 4; i++) {
+        const swInp = document.getElementById('inp-swatch-' + i);
+        const swEl = document.getElementById('swatch-' + i);
+        if (swInp && swEl) {
+          swInp.addEventListener('input', () => {
+            swEl.style.backgroundColor = swInp.value;
+            saveState();
+          });
+        }
+      }
+
+      if (inpCountdownTarget) {
+        inpCountdownTarget.addEventListener('change', () => {
+          if (inpCountdownTarget.value) {
+            countdownTargetStr = inpCountdownTarget.value;
+            updateCountdown();
+            saveState();
+          }
+        });
+      }
+
+      if (toggleInlineEdit) {
+        toggleInlineEdit.addEventListener('change', () => {
+          inlineEditMode = toggleInlineEdit.checked;
+          if (stationeryApp) {
+            stationeryApp.classList.toggle('inline-editable-active', inlineEditMode);
+          }
+          document.querySelectorAll('[data-editable]').forEach((el) => {
+            if (inlineEditMode) {
+              el.setAttribute('contenteditable', 'true');
+            } else {
+              el.removeAttribute('contenteditable');
+            }
+          });
+        });
+      }
+
+      if (resetEditorBtn) {
+        resetEditorBtn.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {}
+          window.location.reload();
+        });
+      }
+
+      // Export clean HTML file for guests (starts on cover, no edit tools visible)
+      if (exportCleanBtn) {
+        exportCleanBtn.addEventListener('click', () => {
+          try {
+            const cloneDoc = document.documentElement.cloneNode(true);
+            const editBtnClone = cloneDoc.querySelector('#open-editor-btn');
+            const drawerClone = cloneDoc.querySelector('#editor-drawer');
+            if (editBtnClone) editBtnClone.classList.remove('visible');
+            if (drawerClone) drawerClone.classList.remove('open');
+
+            const appClone = cloneDoc.querySelector('#stationery-app');
+            if (appClone) appClone.classList.remove('inline-editable-active');
+            cloneDoc.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+
+            const coverClone = cloneDoc.querySelector('#screen-cover');
+            const invClone = cloneDoc.querySelector('#screen-invitation');
+            const detClone = cloneDoc.querySelector('#screen-details');
+            if (coverClone) coverClone.classList.add('active', 'fade-in');
+            if (invClone) invClone.classList.remove('active', 'fade-in');
+            if (detClone) detClone.classList.remove('active', 'fade-in');
+
+            const htmlOutput = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'thiep-moi-giang-sinh.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            if (exportStatusMsg) {
+              exportStatusMsg.style.display = 'block';
+              exportStatusMsg.textContent = 'Đã tải xuống file thiep-moi-giang-sinh.html sạch (không có nút chỉnh sửa)!';
+            }
+          } catch (err) {
+            if (exportStatusMsg) {
+              exportStatusMsg.style.display = 'block';
+              exportStatusMsg.textContent = 'Không thể xuất file trên trình duyệt này.';
+            }
+          }
+        });
+      }
+
+      loadState();
+    })();
+  </script>
+</body>
+</html>
